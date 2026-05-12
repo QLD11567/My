@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小马的个人主页</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body{
+    background:#f0f7fb;
+    font-family:微软雅黑;
+    padding:40px 20px;
+}
+h1{
+    text-align:center;
+    font-size:32px;
+    color:#222;
+    margin-bottom:10px;
+}
+.desc{
+    text-align:center;
+    color:#666;
+    font-size:16px;
+    margin-bottom:60px;
+}
+/* 可拖动方框 */
+.box1,.box2{
+    width:230px;
+    height:130px;
+    background:#ffffff;
+    border:2px solid #b8d8f0;
+    border-radius:10px;
+    text-align:center;
+    line-height:120px;
+    position:absolute;
+    cursor:move;
+    user-select:none;
+}
+.box1{left:50px;top:150px;}
+.box2{left:320px;top:150px;}
+/* 链接颜色 */
+a{
+    color:#0088dd;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:bold;
+}
+/* 底部个人介绍 无方框 */
+.intro{
+    text-align:center;
+    margin-top:350px;
+    font-size:18px;
+    color:#444;
+    line-height:1.9;
+}
+</style>
+</head>
+<body>
+
+<h1>小马的个人主页</h1>
+<div class="desc">在这里看到我的所有作品</div>
+
+<!-- 作品一：自带跳转代码 点击直接打开仓库 -->
+<div class="box1">
+    <a href="https://github.com/QLD11567/My-game" target="_blank">我的游戏仓库</a>
+</div>
+
+<!-- 作品二：自带跳转代码 点击直接打开母亲节网页 -->
+<div class="box2">
+    <a href="https://qld11567.github.io/mother-happy/" target="_blank">母亲节爱心网页</a>
+</div>
+
+<!-- 你的个人介绍 纯文字不带框 -->
+<div class="intro">
+我会在这里添一些我喜欢的游戏
+<br>
+并在某些仓库网页附上我的个人介绍和链接
+</div>
+
+<script>
+// 拖动功能
+let b1 = document.querySelector('.box1');
+let b2 = document.querySelector('.box2');
+
+function drag(ele){
+    ele.onmousedown = e=>{
+        let x = e.clientX - ele.offsetLeft;
+        let y = e.clientY - ele.offsetTop;
+        document.onmousemove = e=>{
+            ele.style.left = (e.clientX - x) + 'px';
+            ele.style.top = (e.clientY - y) + 'px';
+        }
+        document.onmouseup = ()=>{
+            document.onmousemove = null;
+        }
+    }
+}
+drag(b1);drag(b2);
+</script>
+
+</body>
+</html>
+
